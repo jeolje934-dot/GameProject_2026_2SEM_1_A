@@ -20,9 +20,11 @@ public class PickupItem : MonoBehaviour
 
     private Vector3 startPosition;
     private SimpleInventory inventory;
+    private AchievementManager achievementManager;
 
     public void Awake()
     {
+        achievementManager = FindFirstObjectByType < AchievementManager > ();
         questManager = FindFirstObjectByType<QuestManager>();
         inventory = FindFirstObjectByType<SimpleInventory>();
     }
@@ -65,7 +67,12 @@ public class PickupItem : MonoBehaviour
             questManager.AddQuestItem(itemName, amount);
         }
 
-        Destroy(gameObject);
+        if (achievementManager != null)
+        {
+            achievementManager.ItemCollected(amount);
+        }
+
+            Destroy(gameObject);
     }
 
 

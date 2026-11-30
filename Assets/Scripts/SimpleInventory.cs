@@ -26,6 +26,8 @@ public class SimpleInventory : MonoBehaviour
 
     [SerializeField] private int selectedIndex = -1; //-1 : 선택 없음 . 0 : 첫번째 슬롯, 1: 두번째 슬롯 -> 3
 
+    private AchievementManager achievementManager;
+
     [SerializeField] private TextMeshProUGUI selectedltemText;
 
     [SerializeField] private TextMeshProUGUI descriptionText;
@@ -98,13 +100,25 @@ public class SimpleInventory : MonoBehaviour
             selectedltemText.text = item.itemName + "은(는) 사용 할 수 없습니다."; return;
         }
         playerHealth. Heal(healAmount);
-        RemoveItem(item.itemName, 1);
+
+        if (achievementManager != null)
+        {
+            achievementManager.ItemUsed(item.itemName);
+        }
+
+            RemoveItem(item.itemName, 1);
     }
+
 
     public void DropSelectedltem()
     {
         if (selectedIndex < 0 || selectedIndex >= items.Count) return;
-
+        {
+            if (achievementManager != null)
+            {
+                achievementManager.ItemDropped();
+            }
+        }
         string itemName = items[selectedIndex].itemName;
         RemoveItem(itemName, 1);
     }
@@ -115,7 +129,7 @@ public class SimpleInventory : MonoBehaviour
     {
         playerController = GetComponent<PlayerController>();
         playerPickup = GetComponent<PlayerPickup>();
-
+        achievementManager = FindFirstObjectByType<AchievementManager>();
         if (Camera.main != null)
         {
             thirdPersonCamera = Camera.main.GetComponent<ThirdPersonCamera>();

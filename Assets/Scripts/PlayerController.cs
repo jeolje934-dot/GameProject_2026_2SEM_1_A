@@ -10,7 +10,9 @@ public class PlayerController : MonoBehaviour
 
         Pickup,
 
-        inventory
+        inventory,
+
+        Attack
     }
 
 

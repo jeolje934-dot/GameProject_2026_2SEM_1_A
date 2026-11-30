@@ -8,6 +8,9 @@ public class QuestManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI questText;
     private Quest currentQuest;
     private SimpleInventory inventory;
+
+    private AchievementManager achievementManager;
+
     void Start()
     {
         questText.text = "진행 중인 퀘스트가 없습니다.";
@@ -16,8 +19,11 @@ public class QuestManager : MonoBehaviour
     private void Awake()
     {
         inventory = FindFirstObjectByType<SimpleInventory>();
+        achievementManager = FindFirstObjectByType<AchievementManager>();
     }
     
+
+
 
     private void UpdateQuestText()
     {
@@ -86,7 +92,12 @@ public class QuestManager : MonoBehaviour
             return;
         }
         currentQuest.state = QuestState.Completed;
-        Debug.Log(currentQuest.questName + " 퀘스트 완료!");
+
+        if (achievementManager != null)
+        {
+            achievementManager.QuestCompleted();
+        }
+            Debug.Log(currentQuest.questName + " 퀘스트 완료!");
         UpdateQuestText();
     }
 
